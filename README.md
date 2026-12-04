@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/aovestdipaperino/tree-sitter-runtime-rs/main/assets/logo.svg" alt="tree-sitter-runtime-rs logo" width="160"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/tokensave-dev/tree-sitter-runtime-rs/main/assets/logo.svg" alt="tree-sitter-runtime-rs logo" width="160"></p>
 
 # tree-sitter-runtime-rs
 
@@ -14,4 +14,4 @@ reference the Rust port is verified against (MIT, see `LICENSE.tree-sitter`).
 
 ## Star history
 
-[![Star History Chart](https://api.star-history.com/svg?repos=aovestdipaperino/tree-sitter-runtime-rs&type=Date)](https://star-history.com/#aovestdipaperino/tree-sitter-runtime-rs&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=tokensave-dev/tree-sitter-runtime-rs&type=Date)](https://star-history.com/#tokensave-dev/tree-sitter-runtime-rs&Date)

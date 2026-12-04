@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/aovestdipaperino/tree-sitter-runtime-rs/main/assets/logo.svg" alt="tree-sitter-runtime-rs logo" width="160"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/tokensave-dev/tree-sitter-runtime-rs/main/assets/logo.svg" alt="tree-sitter-runtime-rs logo" width="160"></p>
 
 # tree-sitter-runtime-rs
 
@@ -15,7 +15,7 @@ the upstream 0.27.2 bindings pointed at this runtime) and patch it in:
 
 ```toml
 [patch.crates-io]
-tree-sitter = { git = "https://github.com/aovestdipaperino/tree-sitter-runtime-rs" }
+tree-sitter = { git = "https://github.com/tokensave-dev/tree-sitter-runtime-rs" }
 ```
 
 ## How it is verified

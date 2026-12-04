@@ -10,7 +10,7 @@ categories = ["parsing", "external-ffi-bindings"]
 include = ["/src/**", "/c/**", "/build.rs", "/Cargo.toml", "/README.md", "/LICENSE"]
 rust-version = "1.90"
 license = "MIT"
-repository = "https://github.com/aovestdipaperino/tree-sitter-runtime-rs"
+repository = "https://github.com/tokensave-dev/tree-sitter-runtime-rs"
 
 [features]
 # Builds the renamed C reference (needs `patch` and the repo's `src/`) that the tests and the
