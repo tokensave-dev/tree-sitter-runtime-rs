@@ -1,5 +1,12 @@
 # Agent instructions
 
+## Organization-wide pull request reviews
+
+When asked to review pull requests across `tokensave-dev`, enumerate open
+pull requests in every repository in the organization and apply any filters
+the requester specified. Submit reviews through GitHub's built-in pull
+request review feature.
+
 ## Organization-wide GitHub issue label colors
 
 When creating, applying or maintaining issue labels in any `tokensave-dev`
