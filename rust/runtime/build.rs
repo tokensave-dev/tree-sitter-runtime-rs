@@ -6,7 +6,7 @@ use std::{
     process::Command,
 };
 
-/// The reference C sources: upstream 0.26.13 plus the upstream fixes listed in `rust/patches/`
+/// The reference C sources: upstream v0.27.2 plus the fixes listed in `rust/patches/`
 /// (ADR-013). Copied to `OUT_DIR` and patched there; the pristine `src/` is never modified.
 fn patched_reference_src(root: &Path, out: &Path) -> PathBuf {
     let dst = out.join("ref-src");
@@ -87,6 +87,10 @@ fn main() {
         .std("c11")
         .include(&ref_src)
         .include(&include)
+        // The C reference headers use endian helpers exposed by these feature macros.
+        .define("_DEFAULT_SOURCE", None)
+        .define("_BSD_SOURCE", None)
+        .define("_DARWIN_C_SOURCE", None)
         .warnings(false)
         .file(shim.join("helpers.c"))
         .file(shim.join("layout.c"))
@@ -112,6 +116,11 @@ fn main() {
         .define("ts_lexer_included_ranges", "c_ref_lexer_included_ranges")
         .file(ref_src.join("lexer.c"))
         .define("ts_language_copy", "c_ref_language_copy")
+        .define(
+            "ts_language_copy_without_callbacks",
+            "c_ref_language_copy_without_callbacks",
+        )
+        .define("ts_language_is_parseable", "c_ref_language_is_parseable")
         .define("ts_language_delete", "c_ref_language_delete")
         .define("ts_language_symbol_count", "c_ref_language_symbol_count")
         .define("ts_language_state_count", "c_ref_language_state_count")

@@ -1,0 +1,12 @@
+--- a/src/subtree.c
++++ b/src/subtree.c
+@@ -708,6 +708,9 @@
+         result.data.size_bytes = size.bytes;
+       } else {
+         SubtreeHeapData *data = ts_subtree_pool_allocate(pool);
++        // The pool can return a recycled node. Clear the flags and union fields
++        // that are not copied from the inline leaf.
++        *data = (SubtreeHeapData) {0};
+         data->ref_count = 1;
+         data->padding = padding;
+         data->size = size;

@@ -873,9 +873,9 @@ pub fn query_step_new(symbol: TSSymbol, depth: u16, is_immediate: bool) -> Query
 }
 
 pub fn query_step_add_capture(this: &mut QueryStep, capture_id: u16) {
-    for i in 0..MAX_STEP_CAPTURE_COUNT {
-        if this.capture_ids[i] == NONE {
-            this.capture_ids[i] = capture_id;
+    for id in &mut this.capture_ids {
+        if *id == NONE {
+            *id = capture_id;
             break;
         }
     }
