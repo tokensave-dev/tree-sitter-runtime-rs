@@ -54,6 +54,31 @@ fn version_and_abi() {
     assert!(js().abi_version() >= 13);
 }
 
+#[cfg(all(feature = "std", not(target_os = "wasi")))]
+#[test]
+fn dot_graphs_leave_the_callers_file_open() {
+    use std::fs;
+    use std::io::Write;
+
+    let path = std::env::temp_dir().join(format!(
+        "tree-sitter-runtime-dot-graph-{}.dot",
+        std::process::id()
+    ));
+    let mut file = fs::File::create_new(&path).unwrap();
+    let mut parser = Parser::new();
+    parser.set_language(&js()).unwrap();
+    parser.print_dot_graphs(&file);
+    let tree = parser.parse("let value = 42;", None).unwrap();
+    parser.stop_printing_dot_graphs();
+    tree.print_dot_graph(&file);
+    let write = writeln!(file, "// file still open");
+    drop(file);
+    let graphs = fs::read_to_string(&path);
+    fs::remove_file(path).unwrap();
+    write.unwrap();
+    assert!(graphs.unwrap().contains("digraph"));
+}
+
 #[test]
 fn deep_tree_sexp_does_not_overflow_a_small_stack() {
     let depth = 20_000;

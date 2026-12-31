@@ -1490,7 +1490,7 @@ impl Drop for Parser {
 
 #[cfg(windows)]
 unsafe extern "C" {
-    fn _open_osfhandle(osfhandle: isize, flags: core::ffi::c_int) -> core::ffi::c_int;
+    fn _close(fd: core::ffi::c_int) -> core::ffi::c_int;
 }
 
 impl Tree {
@@ -1606,8 +1606,13 @@ impl Tree {
         #[cfg(windows)]
         {
             let handle = file.as_raw_handle();
-            let fd = unsafe { _open_osfhandle(handle as isize, 0) };
-            unsafe { ffi::ts_tree_print_dot_graph(self.0.as_ptr(), fd) }
+            unsafe {
+                let fd = ffi::_ts_dup(handle);
+                if fd >= 0 {
+                    ffi::ts_tree_print_dot_graph(self.0.as_ptr(), fd);
+                    _close(fd);
+                }
+            }
         }
     }
 }
