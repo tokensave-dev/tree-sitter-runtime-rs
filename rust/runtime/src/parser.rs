@@ -23,10 +23,13 @@ use core::ffi::{CStr, c_char, c_int, c_void};
 use core::ptr;
 
 unsafe extern "C" {
+    #[cfg_attr(target_env = "msvc", link_name = "ts_runtime_snprintf")]
     fn snprintf(buf: *mut c_char, n: usize, fmt: *const c_char, ...) -> c_int;
+    #[cfg_attr(target_env = "msvc", link_name = "ts_runtime_fprintf")]
     fn fprintf(f: *mut c_void, fmt: *const c_char, ...) -> c_int;
     fn fputc(c: c_int, f: *mut c_void) -> c_int;
     fn fputs(s: *const c_char, f: *mut c_void) -> c_int;
+    #[cfg_attr(windows, link_name = "_fdopen")]
     fn fdopen(fd: c_int, mode: *const c_char) -> *mut c_void;
     fn fclose(f: *mut c_void) -> c_int;
 

@@ -1072,11 +1072,11 @@ pub unsafe extern "C" fn ts_stack_clear(this: *mut Stack) {
 }
 
 unsafe extern "C" {
+    #[cfg_attr(target_env = "msvc", link_name = "ts_runtime_fprintf")]
     fn fprintf(f: *mut c_void, fmt: *const c_char, ...) -> c_int;
     fn fputc(c: c_int, f: *mut c_void) -> c_int;
     fn fputs(s: *const c_char, f: *mut c_void) -> c_int;
-    #[cfg_attr(target_vendor = "apple", link_name = "__stderrp")]
-    static mut stderr: *mut c_void;
+    fn ts_runtime_stderr() -> *mut c_void;
 }
 
 unsafe fn write_symbol_as_dot_string(
@@ -1117,7 +1117,7 @@ pub unsafe extern "C" fn ts_stack_print_dot_graph(
     unsafe {
         (*this).iterators.reserve(32);
         if f.is_null() {
-            f = stderr;
+            f = ts_runtime_stderr();
         }
 
         fprintf(f, c"digraph stack {\n".as_ptr());

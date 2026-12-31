@@ -32,8 +32,12 @@ unsafe extern "C" {
         alias: TSSymbol,
     ) -> TSNode;
     // libc
+    #[cfg_attr(windows, link_name = "_dup")]
     fn dup(fd: c_int) -> c_int;
+    #[cfg_attr(windows, link_name = "_fdopen")]
     fn fdopen(fd: c_int, mode: *const core::ffi::c_char) -> *mut c_void;
+    #[cfg_attr(windows, link_name = "_close")]
+    fn close(fd: c_int) -> c_int;
     fn fclose(f: *mut c_void) -> c_int;
 }
 
@@ -196,6 +200,7 @@ pub unsafe extern "C" fn ts_tree_get_changed_ranges(
     }
 }
 
+#[cfg(not(windows))]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn _ts_dup(file_descriptor: c_int) -> c_int {
     unsafe { dup(file_descriptor) }
@@ -204,7 +209,15 @@ pub unsafe extern "C" fn _ts_dup(file_descriptor: c_int) -> c_int {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn ts_tree_print_dot_graph(this: *const TSTree, file_descriptor: c_int) {
     unsafe {
-        let file = fdopen(_ts_dup(file_descriptor), c"a".as_ptr());
+        let duplicate = dup(file_descriptor);
+        if duplicate < 0 {
+            return;
+        }
+        let file = fdopen(duplicate, c"a".as_ptr());
+        if file.is_null() {
+            close(duplicate);
+            return;
+        }
         ts_subtree_print_dot_graph((*this).root, (*this).language, file);
         fclose(file);
     }

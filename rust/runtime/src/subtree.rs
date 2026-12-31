@@ -1801,6 +1801,7 @@ pub unsafe extern "C" fn ts_subtree_string(
 }
 
 unsafe extern "C" {
+    #[cfg_attr(target_env = "msvc", link_name = "ts_runtime_fprintf")]
     fn fprintf(f: *mut c_void, fmt: *const c_char, ...) -> c_int;
     fn fputc(c: c_int, f: *mut c_void) -> c_int;
     fn fputs(s: *const c_char, f: *mut c_void) -> c_int;

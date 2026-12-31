@@ -113,6 +113,10 @@ The reference C is pristine `src/` copied to `OUT_DIR/ref-src` and patched with
   patch restores the old behaviour; the Rust port follows the patched oracle. Still present on
   upstream master (f0090e1); only reachable through `ts_node_string` on an anonymous node that has
   children, so it is not reported until a public-API reproduction exists.
+- `0002-initialize-promoted-subtree`: editing an inline leaf into a heap leaf
+  now clears the recycled C reference allocation before copying the leaf
+  fields. This matches the Rust port and keeps the reference from reading
+  stale flags and union fields in the subtree differential tests.
 Newer upstream commits on master (e.g. `Length` field order, error cost for skipped characters)
 are not in this baseline.
 

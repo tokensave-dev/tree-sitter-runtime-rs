@@ -1,0 +1,57 @@
+name: Rust runtime
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: rust
+
+jobs:
+  bindings:
+    name: Runtime and bindings (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.101.0
+          components: clippy
+      - run: rustc --version --verbose
+      - run: cargo build --locked -p tree-sitter-runtime-rs -p tree-sitter
+      - run: cargo test --locked -p tree-sitter
+      - run: cargo clippy --locked -p tree-sitter-runtime-rs -p tree-sitter --all-targets -- -D warnings
+
+  reference:
+    name: C reference tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.101.0
+          components: clippy
+      - run: rustc --version --verbose
+      - run: cargo test --workspace --locked
+      - run: cargo clippy --workspace --locked --all-targets -- -D warnings
+
+  msrv:
+    name: MSRV
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.90.0
+      - run: rustc --version --verbose
+      - run: cargo check --locked -p tree-sitter-runtime-rs -p tree-sitter
